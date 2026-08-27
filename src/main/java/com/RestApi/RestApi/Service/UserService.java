@@ -9,13 +9,29 @@ import java.util.List;
 @Service
 public class UserService {
 
-    private final UserRepository _userRepo;
+    private final UserRepository userRepository;
 
-    public UserService(UserRepository _userRep) {
-        this._userRepo = _userRep;
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
     }
 
-    public List<Userdto> getAllUser(){
-        return this._userRepo.allUser();
+    public List<Userdto> getAllUser() {
+        return userRepository.findAll();
+    }
+
+    public Userdto getUserById(Long id) {
+        return userRepository.findById(id);
+    }
+
+    public Userdto createUser(Userdto dto) {
+        return userRepository.save(dto);
+    }
+
+    public Userdto updateUser(Long id, Userdto dto) {
+        return userRepository.update(id, dto);
+    }
+
+    public void deleteUser(Long id) {
+        userRepository.deleteById(id);
     }
 }

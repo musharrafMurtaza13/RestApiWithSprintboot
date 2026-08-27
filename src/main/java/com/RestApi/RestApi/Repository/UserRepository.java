@@ -16,8 +16,32 @@ public class UserRepository {
         data.add(new Userdto(3L, "mushi3", "mushi3@gmail.com"));
     }
 
-    public List<Userdto> allUser(){
-       return this.data;
+    public List<Userdto> findAll() {
+        return data;
+    }
+
+    public Userdto findById(Long id) {
+        return data.stream()
+                .filter(u -> u.getId().equals(id))
+                .findFirst()
+                .orElseThrow(() -> new RuntimeException("User not found with id: " + id));
+    }
+
+    public Userdto save(Userdto dto) {
+        data.add(dto);
+        return dto;
+    }
+
+    public Userdto update(Long id, Userdto dto) {
+        Userdto existing = findById(id);
+        data.remove(existing);
+        data.add(dto);
+        return dto;
+    }
+
+    public void deleteById(Long id) {
+        Userdto existing = findById(id);
+        data.remove(existing);
     }
 
 }
